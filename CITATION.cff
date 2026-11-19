@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these examples, please cite the GSTools v2 paper and the data sets listed in README.md."
+title: "GSTools v2 paper: application examples"
+type: software
+license: LGPL-3.0-only
+repository-code: "https://github.com/jeilealr/GSTools-v2-paper"
+authors:
+  - family-names: Abele
+    given-names: Niklas
+  - family-names: Müller
+    given-names: Sebastian
+  - family-names: Leal Rojas
+    given-names: Jeisson Javier
+  - family-names: Ricketts
+    given-names: Evan
+  - family-names: Klotz
+    given-names: Stefan
+  - family-names: Zozmann
+    given-names: Heinrich
+  - family-names: Bumberger
+    given-names: Jan
+  - family-names: Schüler
+    given-names: Lennart

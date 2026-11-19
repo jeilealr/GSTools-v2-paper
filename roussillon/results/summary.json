@@ -1,0 +1,101 @@
+{
+  "ensemble": {
+    "models": 100,
+    "strategies": [
+      "with_vertical_sampling",
+      "without_vertical_sampling"
+    ],
+    "seeds": "202010 + 1000000 * i, i = 0..49",
+    "threads_per_model": 28,
+    "hard_data_mismatches": 0,
+    "representative_member": {
+      "index": 5,
+      "seed": 5202010
+    }
+  },
+  "fan_fraction (facies 4)": {
+    "with_vertical_sampling": {
+      "bottom_layer": {
+        "mean": 0.345936605115039,
+        "median": 0.3464068825910931,
+        "min": 0.3223684210526316,
+        "max": 0.37787597511602644,
+        "n": 50
+      },
+      "whole_volume": {
+        "mean": 0.25691950707637135,
+        "median": 0.2570697696672559,
+        "min": 0.2522315715110787,
+        "max": 0.26007543981064485,
+        "n": 50
+      }
+    },
+    "without_vertical_sampling": {
+      "bottom_layer": {
+        "mean": 0.345936605115039,
+        "median": 0.3464068825910931,
+        "min": 0.3223684210526316,
+        "max": 0.37787597511602644,
+        "n": 50
+      },
+      "whole_volume": {
+        "mean": 0.24966989657681465,
+        "median": 0.2495938972555481,
+        "min": 0.2470958392018764,
+        "max": 0.2533385658906115,
+        "n": 50
+      }
+    }
+  },
+  "whole_volume_facies_fractions_mean": {
+    "with_vertical_sampling": {
+      "0": 0.43711754246201934,
+      "1": 0.12393350085534531,
+      "2": 0.0581407252878669,
+      "3": 0.08141546774957245,
+      "4": 0.25691950707637135,
+      "5": 0.042473256568824634
+    },
+    "without_vertical_sampling": {
+      "0": 0.45826069064004105,
+      "1": 0.120428830902556,
+      "2": 0.05320427288326544,
+      "3": 0.07907166206813426,
+      "4": 0.24966989657681465,
+      "5": 0.0393646469291887
+    }
+  },
+  "runtime_end_to_end_per_model": {
+    "Intel Xeon Gold 6348": {
+      "median_min": 4.89,
+      "min_min": 4.8,
+      "max_min": 5.31,
+      "n": 73
+    },
+    "Intel Xeon Gold 6148": {
+      "median_min": 7.07,
+      "min_min": 6.72,
+      "max_min": 7.36,
+      "n": 27
+    },
+    "all": {
+      "median_min": 4.92,
+      "min_min": 4.8,
+      "max_min": 7.36,
+      "n": 100
+    }
+  },
+  "peak_rss_gib_max": 1.18,
+  "thread_scaling (seed index 0, with vertical sampling, Gold 6348 node)": {
+    "1_thread_min": 38.45,
+    "28_threads_min": 5.5,
+    "speedup": 6.99,
+    "fields_identical": true
+  },
+  "pilot (bottom layer, seeds 0-2, RAW vs INV1 trend)": {
+    "decision": "GO",
+    "raw_mean_orientation": -0.7028686794646135,
+    "inv1_mean_orientation": 0.7620369868781481,
+    "positive_inv1_seeds": 3
+  }
+}

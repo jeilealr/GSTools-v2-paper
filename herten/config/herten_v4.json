@@ -1,0 +1,215 @@
+{
+    "description": "Unconditional 3D categorical Direct Sampling (DSBC) of the Herten aquifer analog with GSTools.",
+    "dataset": "Bayer, Comunian, Hoyng and Mariethoz (2015), doi:10.1594/PANGAEA.844167, CC BY 3.0",
+    "training_image": "sim-unc_320x200x140/sim_003.vtk",
+    "holdout": "sim-unc_320x200x140/sim_021.vtk ... sim_040.vtk (never used to choose any setting)",
+    "spacing_m": 0.05,
+    "facies": [
+        "Gcm",
+        "cGcm",
+        "sGcm",
+        "Gcg,o",
+        "cGcg,o",
+        "sGcg,o",
+        "sGcm,b",
+        "fGcm,b",
+        "GS-x",
+        "S-x"
+    ],
+    "algorithm": {
+        "n_neighbors": 16,
+        "max_radius_cells": 24,
+        "scan_fraction": 0.000432,
+        "threshold": 0.0,
+        "boundary": "partial",
+        "path": "random",
+        "scan_path": "random",
+        "post_processing": 0,
+        "distance_power": 3.0,
+        "penalty_matrix": [
+            [
+                0.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            [
+                0.5,
+                0.0,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            [
+                0.5,
+                0.5,
+                0.0,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            [
+                0.5,
+                0.5,
+                0.5,
+                0.0,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            [
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.0,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            [
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.0,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.0,
+                1.0,
+                1.0,
+                1.0
+            ],
+            [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.0,
+                1.0,
+                1.0
+            ],
+            [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.0,
+                1.0
+            ],
+            [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.0
+            ]
+        ]
+    },
+    "elevation_auxiliary": {
+        "weight": 0.1,
+        "facies_weight": 0.9,
+        "n_neighbors": 1,
+        "max_radius_cells": 2
+    },
+    "cases": {
+        "quick": {
+            "shape": [
+                320,
+                200,
+                140
+            ],
+            "seeds": [
+                20261201,
+                20261202
+            ],
+            "threads": 32,
+            "copy_tile_origin": [
+                0,
+                0
+            ],
+            "approx_peak_memory_gib": 14
+        },
+        "big": {
+            "shape": [
+                1000,
+                1000,
+                140
+            ],
+            "seeds": [
+                20261301,
+                20261302,
+                20261303,
+                20261304,
+                20261305,
+                20261306,
+                20261307,
+                20261308,
+                20261309,
+                20261310
+            ],
+            "threads": 20,
+            "copy_tile_origin": [
+                320,
+                400
+            ],
+            "approx_peak_memory_gib": 206
+        }
+    },
+    "validation": {
+        "tile_shape": [
+            320,
+            200,
+            140
+        ],
+        "targets_median_vs_holdout": {
+            "tv_proportions": 0.07,
+            "tv_vertical": 0.17,
+            "intrinsic_conn_error": 0.09
+        },
+        "targets_rule": "2x the median discrepancy between pairs of published holdout realizations"
+    }
+}

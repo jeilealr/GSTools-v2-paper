@@ -1,0 +1,47 @@
+{
+  "strategies": [
+    "with_vertical_sampling",
+    "without_vertical_sampling"
+  ],
+  "n": 50,
+  "selected_index": 5,
+  "proportions": {
+    "training image": {
+      "0": 0.4795333333333333,
+      "1": 0.1212,
+      "2": 0.05246666666666667,
+      "3": 0.0804,
+      "4": 0.22586666666666666,
+      "5": 0.04053333333333333
+    },
+    "hard data": {
+      "0": 0.4903047091412742,
+      "1": 0.31706797357766886,
+      "2": 0.008736415938632005,
+      "3": 0.0,
+      "4": 0.1838909013424249,
+      "5": 0.0
+    },
+    "with vertical sampling": {
+      "0": 0.43711754246201934,
+      "1": 0.12393350085534531,
+      "2": 0.0581407252878669,
+      "3": 0.08141546774957245,
+      "4": 0.25691950707637135,
+      "5": 0.042473256568824634
+    },
+    "without vertical sampling": {
+      "0": 0.45826069064004105,
+      "1": 0.120428830902556,
+      "2": 0.05320427288326544,
+      "3": 0.07907166206813426,
+      "4": 0.24966989657681465,
+      "5": 0.0393646469291887
+    }
+  },
+  "conditioning_population": "rows inside rectangular grid bounds; includes inactive rows; no deduplication",
+  "selected_seed": 5202010,
+  "selection_rule": "argmin over with_vertical_sampling members of the L2 norm of (facies fractions - ensemble median) / IQR",
+  "section_x_index": 203,
+  "section_y_index": 252
+}

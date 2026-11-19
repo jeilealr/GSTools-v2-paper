@@ -1,0 +1,42 @@
+{
+  "active_mask": true,
+  "boundary": "partial",
+  "clip_trend": null,
+  "cond_weight": 1.0,
+  "facies_neighbors": 24,
+  "hard_data_policy": "legacy last-row-wins retained; omit inactive conditions explicitly; no independent alignment claim",
+  "historical_equivalence": false,
+  "mask_contract": "ABI8; inactive cells never simulated or used in events; output 255",
+  "max_radius": 20.0,
+  "max_successive_layers": 6,
+  "metrics": [
+    "categorical",
+    "l1"
+  ],
+  "min_vertical_samples_per_facies": 1,
+  "path": "random",
+  "post_processing": 0,
+  "rng_contract": "legacy-RNG-streams-explicit-for-workload-comparison",
+  "rotation_map": "mean",
+  "scan_fraction": 0.75,
+  "scan_path": "sequential",
+  "schema": 1,
+  "seed": 202010,
+  "threshold": 0.05,
+  "ti_trend_variant": "original",
+  "trend_neighbors": 5,
+  "trend_transform": "1.0 - postfill_finite_active_sg_trend",
+  "trend_variant": "INV1",
+  "variable_weights": [
+    0.5,
+    0.5
+  ],
+  "vertical_facies": [
+    1,
+    2,
+    4
+  ],
+  "vertical_sample_rate": 0.01,
+  "workload_id": "m2_inv1_v21",
+  "z_origin": "-201"
+}

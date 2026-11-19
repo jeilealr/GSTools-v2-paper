@@ -1,0 +1,113 @@
+{
+  "archive": "doi:10.5281/zenodo.4110278",
+  "simulation_grid": {
+    "shape_zyx": [
+      110,
+      504,
+      407
+    ],
+    "active_cells": 2725208,
+    "layers_with_active_cells": 105
+  },
+  "simulation_grid_transfo": {
+    "shape_zyx": [
+      110,
+      504,
+      407
+    ],
+    "active_cells": 3824771,
+    "layers_with_active_cells": 110
+  },
+  "training_image": {
+    "nx_ny_nz": [
+      100,
+      150,
+      1
+    ],
+    "variables": [
+      "facies",
+      "trend"
+    ],
+    "facies_codes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trend_range": [
+      0.0,
+      1.0
+    ],
+    "mean_trend_at_fan_cells": 0.10998115749303423
+  },
+  "trend": {
+    "raw_shape_zyx": [
+      110,
+      512,
+      409
+    ],
+    "construction": "11 maps, each repeated over 10 layers",
+    "max_abs_difference_within_10_layer_groups": 0.0,
+    "min_abs_difference_at_group_boundaries": 0.12406266984,
+    "active_range": [
+      -0.2537535508,
+      1.344282055
+    ],
+    "active_fraction_outside_0_1": 0.01262551156610376,
+    "active_mean_western_third": 0.7694434649619551,
+    "active_mean_eastern_third": 0.219998176789808
+  },
+  "rotation": {
+    "shape": [
+      2,
+      110,
+      512,
+      409
+    ],
+    "difference_range_deg": [
+      19.99999994999999,
+      20.00000005000001
+    ]
+  },
+  "hard_data": {
+    "rows": {
+      "hd_diag_RGF93.csv": 4068,
+      "hd_diag_RGF93_transfo.csv": 4068,
+      "hd_geol_RGF93.csv": 1448,
+      "hd_geol_transfo_RGF93.csv": 867,
+      "hd_merge.csv": 4935
+    },
+    "merge_is_diag_transfo_plus_geol_transfo": true,
+    "merge_unique_xyz": 4935,
+    "boreholes": 52,
+    "geological_map_facies": [
+      "4"
+    ],
+    "rows_in_active_cells_west_to_east": 4404,
+    "rows_in_active_cells_x_reversed": 1054
+  },
+  "output_simulation_with_vs": {
+    "shape": [
+      1,
+      110,
+      504,
+      407
+    ],
+    "fan_fraction_western_third": 0.23096065546230363,
+    "fan_fraction_eastern_third": 0.012828824702643904,
+    "bottom_layer_fan_fraction": 0.1151500938086304
+  },
+  "output_simulation_without_vs": {
+    "shape": [
+      1,
+      110,
+      504,
+      407
+    ],
+    "fan_fraction_western_third": 0.2939618432011957,
+    "fan_fraction_eastern_third": 0.029063299287149978,
+    "bottom_layer_fan_fraction": 0.17643428458576083
+  }
+}
