@@ -17,6 +17,6 @@ Headline numbers:
 * All 100 models reproduce the hard data exactly.
 * Alluvial fans occupy on average 34.6 % of the bottom layer (range 32.2–37.8 %).
 * Over the whole volume, fans occupy 25.7 % with vertical sampling and 25.0 % without.
-* The median time per model was 4.9 min on Intel Xeon Gold 6348 nodes (73 models) and 7.1 min on
-  Gold 6148 nodes (27 models); peak memory was 1.2 GiB.
-* The same model took 38.4 min with 1 thread and 5.5 min with 28 threads, with identical fields.
+* The median time per model was 1.5 min on Intel Xeon Gold 6348 nodes (all 100 models); peak memory
+  was 1.2 GiB.
+* The same model took 10.8 min with 1 thread and 1.5 min with 28 threads, with identical fields.

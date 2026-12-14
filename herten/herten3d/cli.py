@@ -25,10 +25,10 @@ def cmd_check(args):
     rng = np.random.default_rng(0)
     gx, gy, gz = np.meshgrid(*[np.arange(24)] * 3, indexing="ij")
     ti = (np.sin(gx / 3) + np.cos(gy / 4) + np.sin(gz / 2.5) + 0.3 * rng.standard_normal(gx.shape)) > 0
-    model = gs.MPSModel(gs.TrainingImage(ti.astype(float), categorical=True, n_neighbors=8),
-                        scan_fraction=0.01, threshold=0.0, boundary="partial", post_processing=0)
+    model = gs.mps.MPSModel(gs.mps.TrainingImage(ti.astype(float), categorical=True, n_neighbors=8),
+                        scan_fraction=0.01, boundary="partial")
     grid = [np.arange(16, dtype=float)] * 3
-    fields = [gs.DirectSampling(model)(grid, seed=1, num_threads=n, post_process=False, store=False)
+    fields = [gs.mps.DirectSampling(model)(grid, seed=1, num_threads=n, post_process=False, store=False)
               for n in (1, args.threads)]
     same = bool(np.array_equal(*fields))
     print(f"3D smoke test: identical with 1 and {args.threads} threads: {same}")

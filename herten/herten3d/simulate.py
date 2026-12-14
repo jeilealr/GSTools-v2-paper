@@ -26,7 +26,7 @@ def build_ds(ti, cfg):
     import gstools as gs
 
     alg, elev = cfg["algorithm"], cfg["elevation_auxiliary"]
-    training_image = gs.TrainingImage(
+    training_image = gs.mps.TrainingImage(
         [
             gs.mps.Variable(
                 "facies",
@@ -49,15 +49,15 @@ def build_ds(ti, cfg):
             ),
         ]
     )
-    model = gs.MPSModel(
+    model = gs.mps.MPSModel(
         training_image,
         scan_fraction=float(alg["scan_fraction"]),
-        threshold=float(alg["threshold"]),
+        threshold=alg["threshold"],
         boundary=alg["boundary"],
         scan_path=alg["scan_path"],
-        post_processing=int(alg["post_processing"]),
+        post_processing=alg["post_processing"],
     )
-    return gs.DirectSampling(model)
+    return gs.mps.DirectSampling(model)
 
 
 def simulate(ti, cfg, shape, seed, num_threads):
@@ -73,7 +73,8 @@ def simulate(ti, cfg, shape, seed, num_threads):
         [g.ravel() for g in grid], {"facies": np.full(n, np.nan), "elevation": elevation.ravel()}
     )
     del grid
-    field = ds(
+    # Multivariate calls return the fields in training-image order.
+    facies, simulated_elevation = ds(
         axes,
         seed=int(seed),
         path=cfg["algorithm"]["path"],
@@ -81,9 +82,9 @@ def simulate(ti, cfg, shape, seed, num_threads):
         post_process=False,
         store=False,
     )
-    if not np.allclose(field["elevation"], elevation):
+    if not np.allclose(simulated_elevation, elevation):
         raise RuntimeError("the elevation variable was not reproduced exactly")
-    return check_field(field["facies"], shape, np.unique(ti))
+    return check_field(facies, shape, np.unique(ti))
 
 
 def check_field(field, shape, allowed):

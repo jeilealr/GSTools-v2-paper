@@ -10,8 +10,8 @@
 #   ./run.sh figures CASE        figures of CASE
 #   ./run.sh test                unit tests
 #
-# CASE: quick (320x200x140, 2 seeds, ~14 GiB) or
-#       big (1000x1000x140, 10 seeds, ~206 GiB). run/submit accept --seed S [S ...] and --threads N.
+# CASE: quick (320x200x140, 2 seeds, ~3 GiB) or
+#       big (1000x1000x140, 10 seeds, ~33 GiB). run/submit accept --seed S [S ...] and --threads N.
 # Site settings (Python, sbatch flags) live in site.env. Output goes to output/.
 set -eo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)

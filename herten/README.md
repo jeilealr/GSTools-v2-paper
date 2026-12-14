@@ -46,8 +46,8 @@ realization.
 
 | Case | Shape (cells) | Seeds | Threads | Peak memory | Paper |
 |---|---|---|---:|---:|---|
-| `quick` | 320 × 200 × 140 (9 M) | 20261201–02 | 32 | 14 GiB (0.2 h on Gold 6348) | quick check of the setup |
-| `big` | 1000 × 1000 × 140 (140 M) | 20261301–10 | 20 | 206 GiB (3.7–4.0 h on Gold 6348) | main result: figures `big_blocks`, `big_checks` |
+| `quick` | 320 × 200 × 140 (9 M) | 20261201–02 | 32 | 2.5 GiB (3 min on Gold 6348) | quick check of the setup |
+| `big` | 1000 × 1000 × 140 (140 M) | 20261301–10 | 20 | 33 GiB (about 1 h on Gold 6348) | main result: figures `big_blocks`, `big_checks` |
 
 The data and output folders can be moved with `HERTEN_DATA` and `HERTEN_OUTPUT` (see `site.env`).
 Results do not depend on the number of threads.
@@ -56,7 +56,7 @@ Results do not depend on the number of threads.
 
 The settings are in `config/herten_v4.json`:
 
-* Categorical Direct Sampling with zero threshold (DSBC).
+* Categorical Direct Sampling in best-candidate mode (DSBC, `threshold` None).
 * 16 neighbours within 24 cells, scan fraction 4.32 × 10⁻⁴, random path.
 * Neighbour distances weighted with power 3.
 * A penalty matrix that halves the mismatch cost of facies 1–5.

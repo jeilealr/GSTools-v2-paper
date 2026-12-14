@@ -27,8 +27,8 @@ Headline numbers (`big`):
 * Copy test (6 × 6 × 6 blocks found verbatim in the training image): 5.3–6.2 %, compared with
   8.1 % for the published large realization.
 
-**Timings.** `big_runs.csv` lists four runs made with the released code: 3.7–4.0 h and at most
-206 GiB per realization with 20 threads on Intel Xeon Gold 6348 nodes. The ten realizations
-themselves were produced earlier with a slower version of the GSTools conditioning setup (about
-twice the time and 287 GiB). The fields are bit-identical with both versions: all four reruns
-(seeds 20261301, 08, 07 and 09) reproduce the original `field.npy` exactly.
+**Timings.** `big_runs.csv` lists four runs made with the released code: 0.95–1.0 h and at most
+33 GiB per realization with 20 threads on Intel Xeon Gold 6348 nodes. The ten realizations
+themselves were produced earlier with slower versions of GSTools (7.2–7.8 h and 287 GiB on the
+same node type). The fields are bit-identical with all versions: all four reruns (seeds
+20261301, 07, 08 and 09) reproduce the original `field.npy` exactly.

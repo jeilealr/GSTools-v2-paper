@@ -20,11 +20,11 @@
         "n_neighbors": 16,
         "max_radius_cells": 24,
         "scan_fraction": 0.000432,
-        "threshold": 0.0,
+        "threshold": null,
         "boundary": "partial",
         "path": "random",
         "scan_path": "random",
-        "post_processing": 0,
+        "post_processing": null,
         "distance_power": 3.0,
         "penalty_matrix": [
             [
@@ -171,7 +171,7 @@
                 0,
                 0
             ],
-            "approx_peak_memory_gib": 14
+            "approx_peak_memory_gib": 3
         },
         "big": {
             "shape": [
@@ -196,7 +196,7 @@
                 320,
                 400
             ],
-            "approx_peak_memory_gib": 206
+            "approx_peak_memory_gib": 33
         }
     },
     "validation": {

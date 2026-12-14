@@ -1,3 +1,3 @@
 run_id,seed,shape,threads,walltime_h,peak_rss_gib,cpu_model
-quick-s20261201,20261201,320x200x140,32,0.19,13.58,Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz
-quick-s20261202,20261202,320x200x140,32,0.20,13.7,Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz
+quick-s20261201,20261201,320x200x140,32,0.04,2.46,Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz
+quick-s20261202,20261202,320x200x140,32,0.05,2.46,Intel(R) Xeon(R) Gold 6348 CPU @ 2.60GHz

@@ -47,7 +47,7 @@ Set `PYTHON_EXEC` and `SBATCH_ARGS` (account, partition, QoS) in `site.env` firs
 * `--archive ZIP`
 
 Each model requests N cores, 1 GB per core and 90 minutes. A full model needs about 1.2 GiB and took
-about 5 min with 28 threads on an Intel Xeon Gold 6348 node.
+about 1.5 min with 28 threads on an Intel Xeon Gold 6348 node.
 
 ## What the stages do
 

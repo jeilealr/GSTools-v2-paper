@@ -104,7 +104,7 @@ def main():
                     np.array_equal(db["sections_xz"][k], f[:, int(meta["section_y_index"]), :])
                 )
             if a.reference:
-                ref = a.reference / f"i{i:03d}_{strategy}_t8" / "record.json"
+                ref = a.reference / run.name / "record.json"
                 if not ref.is_file():
                     reference["missing"].append(str(ref))
                 elif json.loads(ref.read_text())["field_sha256"] == digest:

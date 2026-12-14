@@ -67,29 +67,23 @@
   },
   "runtime_end_to_end_per_model": {
     "Intel Xeon Gold 6348": {
-      "median_min": 4.89,
-      "min_min": 4.8,
-      "max_min": 5.31,
-      "n": 73
-    },
-    "Intel Xeon Gold 6148": {
-      "median_min": 7.07,
-      "min_min": 6.72,
-      "max_min": 7.36,
-      "n": 27
+      "median_min": 1.48,
+      "min_min": 1.46,
+      "max_min": 1.51,
+      "n": 100
     },
     "all": {
-      "median_min": 4.92,
-      "min_min": 4.8,
-      "max_min": 7.36,
+      "median_min": 1.48,
+      "min_min": 1.46,
+      "max_min": 1.51,
       "n": 100
     }
   },
   "peak_rss_gib_max": 1.18,
   "thread_scaling (seed index 0, with vertical sampling, Gold 6348 node)": {
-    "1_thread_min": 38.45,
-    "28_threads_min": 5.5,
-    "speedup": 6.99,
+    "1_thread_min": 10.76,
+    "28_threads_min": 1.48,
+    "speedup": 7.28,
     "fields_identical": true
   },
   "pilot (bottom layer, seeds 0-2, RAW vs INV1 trend)": {

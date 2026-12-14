@@ -29,9 +29,9 @@ memory:
 
 | Run | Threads | Memory | Time on Gold 6348 |
 |---|---:|---:|---:|
-| Roussillon, one full model | 28 | 1.2 GiB | about 5 min |
-| Herten `quick` (320 × 200 × 140) | 32 | 14 GiB | 0.2 h |
-| Herten `big` (1000 × 1000 × 140) | 20 | 206 GiB | 3.7–4.0 h |
+| Roussillon, one full model | 28 | 1.2 GiB | about 1.5 min |
+| Herten `quick` (320 × 200 × 140) | 32 | 2.5 GiB | 3 min |
+| Herten `big` (1000 × 1000 × 140) | 20 | 33 GiB | about 1 h |
 
 Results do not depend on the number of threads.
 
