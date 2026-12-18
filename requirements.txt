@@ -3,4 +3,5 @@ gstools-core==1.4.0
 numpy
 scipy
 matplotlib
+rasterio
 pytest

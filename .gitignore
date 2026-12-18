@@ -9,3 +9,10 @@ herten/input_data/Herten-analog/
 __pycache__/
 *.pyc
 .pytest_cache/
+# Gap-filling and downscaling examples: generated data and inputs
+gapfill/out/
+gapfill/zips/
+satellite/out/
+satellite/land2sent/
+*.part
+*.part.npz
