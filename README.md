@@ -1,6 +1,6 @@
 # GSTools v2 paper: application examples
 
-This repository reproduces the two multiple-point statistics (MPS) examples of the GSTools v2 paper.
+This repository reproduces the multiple-point statistics (MPS) examples of the GSTools v2 paper.
 Both use Direct Sampling in [GSTools](https://github.com/GeoStat-Framework/GSTools) with its
 multithreaded Rust backend [GSTools-Core](https://github.com/GeoStat-Framework/GSTools-Core).
 
@@ -8,9 +8,13 @@ multithreaded Rust backend [GSTools-Core](https://github.com/GeoStat-Framework/G
 |---|---|---|---|
 | **Roussillon aquifer** (Dall'Alba et al. 2020) | Conditional 3-D facies model built layer by layer from boreholes, geological maps, an auxiliary trend and rotation maps; an ensemble of 100 models on a cluster | 3.8 M active cells per model; 100 models | [`roussillon/`](roussillon/README.md) |
 | **Herten aquifer analog** (Bayer et al. 2015) | Unconditional 3-D simulation from a 3-D training image, checked against published realizations | up to 140 M cells per realization | [`herten/`](herten/README.md) |
+| **DWD station gap filling** | Multivariate fill of 12–23 h outages of six weather variables at a station, compared with a regression on the neighbouring stations | 256 test gaps at 41 stations; 10 members each | [`gapfill/`](gapfill/README.md) |
+| **Landsat to Sentinel-2 downscaling** (Land2Sent, Wang et al. 2026) | 30 m to 10 m downscaling of the residual of a log-linear regression, compared with the regression and a pre-trained RDN | 5 scenes of 480 × 480 pixels; 3 realizations | [`satellite/`](satellite/README.md) |
 
-Each folder has its own `run.sh` (the single entry point), a `site.env` for local settings, the
-scripts, and a `results/` folder with the figures and tables shown in the paper.
+The Roussillon and Herten folders have their own `run.sh` (the single entry point) and a `site.env`
+for local settings; the gap-filling and downscaling folders are plain Python scripts, run in the
+order given in their READMEs. Every folder has a `results/` folder with the figures and tables
+shown in the paper.
 
 ## Computing environment
 
@@ -42,7 +46,7 @@ Install GSTools and GSTools-Core as described in the
 then the few other packages:
 
 ```bash
-pip install -r requirements.txt     # gstools==2.0.0, gstools-core==1.4.0, numpy, scipy, matplotlib, pytest
+pip install -r requirements.txt     # gstools==2.0.0, gstools-core==1.4.0, numpy, scipy, matplotlib, rasterio, pytest
 ```
 
 Both workflows report the installed versions. If they differ from the ones above, they warn, but
@@ -82,6 +86,11 @@ original publications:
   doi:[10.1594/PANGAEA.844167](https://doi.org/10.1594/PANGAEA.844167). CC BY 3.0.
   Article: Bayer et al. (2015), *Scientific Data* 2, 150033,
   doi:[10.1038/sdata.2015.33](https://doi.org/10.1038/sdata.2015.33).
+* **DWD gap filling**: hourly station observations of the Deutscher Wetterdienst Climate Data Center,
+  [opendata.dwd.de](https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/hourly/);
+  `gapfill/download.py` fetches the listed files and checks their SHA-256.
+* **Landsat to Sentinel-2**: the Land2Sent benchmark and RDN weights of Wang et al. (2026), which are
+  not redistributed here; see `satellite/README.md` for the expected file layout.
 
 The simulated fields (about 2.2 GB for Roussillon, 1.4 GB for the large Herten case) are not
 published. They can be regenerated with the workflows.
